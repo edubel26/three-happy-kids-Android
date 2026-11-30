@@ -91,7 +91,7 @@ La configuración de red principal bloquea tráfico HTTP sin cifrar; la variante
 ## Límites arquitectónicos observados
 
 - La API y las imágenes dependen de sistemas externos no contenidos en el repositorio.
-- El token persistido no se incorpora correctamente en el encabezado Authorization: `ApiClient.kt` asigna el literal `******`. Las llamadas que dependen de sesión pueden ser rechazadas.
+- `ApiClient.kt` envía el token persistido mediante `Authorization: Bearer <token>` en las solicitudes autenticadas.
 - Las decisiones de menú se basan en roles del usuario local; la autorización real debe aplicarse en el backend.
 - Los módulos de administración, bodega y mensajería son lectores genéricos de JSON, no implementaciones completas de cada proceso.
 - No se ve en el cliente una acción de compra/agregar al carrito desde el detalle de producto.

@@ -55,6 +55,8 @@ Ejemplo de compilación para un teléfono conectado a la misma red que un backen
   -PapiBaseUrl=http://192.168.1.20:3000/api/v1/
 ```
 
+Sustituye `192.168.1.20` por la IPv4 real del computador en la red local. El teléfono y el computador deben poder comunicarse entre sí; el backend debe escuchar en el puerto 3000 en una interfaz accesible y el firewall debe permitir ese puerto. Comprueba desde el teléfono `http://<IPv4-del-PC>:3000/api/v1/health`. Para el emulador Android no pases estas propiedades: usa el valor predeterminado `http://10.0.2.2:3000/api/v1/`.
+
 Si no se establece `apiBaseUrl`, el proyecto lo deriva de `backendBaseUrl` agregando `api/v1/`. Las propiedades de login también pueden sustituirse con `-PapiLoginPath=...`, `-PapiLoginUserField=...` y `-PapiLoginPasswordField=...`. Mantén las barras finales en las URL para evitar confusión, aunque el build normaliza la barra final.
 
 No escribas credenciales reales del backend dentro de la documentación o del código. El cliente no incluye una URL de backend pública que se pueda asumir operativa.
@@ -120,7 +122,7 @@ El manifest referencia `@xml/network_security_config`. La configuración princip
 - **`adb` no muestra el teléfono:** activa depuración USB, acepta la autorización y usa un cable/puerto de datos.
 - **No hay productos o falla login:** revisa host, puerto, endpoints, conectividad del backend y formato JSON esperado. Esos servicios no están incluidos en el repositorio.
 - **El teléfono no alcanza el backend:** no uses `10.0.2.2`; configura la dirección de red del host o un backend accesible.
-- **401 aunque haya sesión local:** el código actual de `ApiClient` envía `Authorization: ******` literal, no el token persistido.
+- **401 aunque haya sesión local:** comprueba que el backend acepte el token persistido en `Authorization: Bearer <token>` y que la sesión no haya expirado.
 - **Release no conecta con un backend HTTP:** la política principal bloquea cleartext.
 
 `local.properties`, `.gradle/`, `.kotlin/`, `.idea/` y `app/build/` son locales, generados o del IDE. No los uses como instrucciones portátiles ni modifiques valores locales de otra persona.

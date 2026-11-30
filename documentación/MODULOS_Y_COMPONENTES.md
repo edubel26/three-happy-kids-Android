@@ -48,7 +48,7 @@ Encapsula DataStore Preferences `user_prefs` con las claves `auth_token` y `auth
 
 Configura Gson, OkHttp, logging y Retrofit. Declara `ApiService` con operaciones tipadas de login, sesión, catálogo, categorías y registro, además de operaciones genéricas para rutas de módulos. Usa las constantes `BuildConfig` para su base de API y la ruta/campos de login.
 
-**Inconsistencia importante:** aunque el interceptor accede al token local, establece `Authorization` como el texto literal `******`. Las solicitudes autenticadas no reciben el token esperado tal como está el código.
+El interceptor añade el token local como `Authorization: Bearer <token>` cuando existe una sesión guardada.
 
 ### `ImageUrlResolver.kt`
 

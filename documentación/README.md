@@ -86,6 +86,6 @@ El Android Emulator utiliza por defecto `http://10.0.2.2:3000/` como dirección 
 
 ## Alcance y observaciones
 
-Esta documentación describe el código presente, no promete que un servicio externo responda ni que todos los módulos tengan operaciones completas. En particular, el interceptor de autenticación de `app/src/main/java/com/example/emy/data/remote/ApiClient.kt` obtiene el token guardado, pero actualmente establece `Authorization` con el texto literal `******`. Por tanto, las solicitudes autenticadas no transmiten el token real. Este hallazgo se documenta sin modificar la implementación.
+Esta documentación describe el código presente, no promete que un servicio externo responda ni que todos los módulos tengan operaciones completas. El interceptor de autenticación de `app/src/main/java/com/example/emy/data/remote/ApiClient.kt` envía el token guardado mediante `Authorization: Bearer <token>` en las solicitudes autenticadas.
 
 Los valores predeterminados y las rutas configurables se detallan en [FLUJOS_DE_DATOS.md](FLUJOS_DE_DATOS.md). `local.properties`, `.gradle/`, `.kotlin/` y `app/build/` son propios del entorno o generados; no deben copiarse como configuración portátil.

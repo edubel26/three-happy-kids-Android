@@ -86,9 +86,9 @@ El registro primero descarga tipos de documento; el formulario envía los campos
 
 `TokenManager` almacena `auth_token` y `auth_user` en preferencias de DataStore llamadas `user_prefs`. `MenuActivity` lee el usuario guardado para el saludo y roles; `LoginActivity2` puede validar la sesión contra `GET me`; el logout elimina los datos locales. El código observado no cifra explícitamente los valores y no implementa un logout remoto.
 
-## Encabezado de autenticación: comportamiento actual
+## Encabezado de autenticación
 
-El interceptor de OkHttp en `ApiClient.kt` obtiene el token, pero asigna a `Authorization` el literal `******` en lugar de su valor. Por ello el token persistido no llega correctamente al backend en las solicitudes que pasan por ese interceptor. Esto puede causar fallos en `GET me` y endpoints que requieran autenticación. Es una limitación documentada del código, no una recomendación de contrato del backend.
+El interceptor de OkHttp en `ApiClient.kt` obtiene el token guardado por `TokenManager` y, si no está vacío, lo envía en el encabezado `Authorization: Bearer <token>`. Las solicitudes sin sesión no incluyen ese encabezado. El backend debe aceptar el esquema Bearer para sus rutas protegidas.
 
 ## Imágenes
 
@@ -103,4 +103,4 @@ El producto proporciona un campo de imagen que `MainActivity` busca entre varios
 
 ## Red por variante
 
-`AndroidManifest.xml` conecta `@xml/network_security_config`. La configuración base bloquea cleartext; la variante debug permite solicitudes HTTP sin TLS. La URL predeterminada es HTTP, de modo que está pensada para desarrollo y no implica que release pueda conectarse por HTTP.
+`AndroidManifest.xml` declara el permiso `INTERNET` y conecta `@xml/network_security_config`. La configuración base bloquea cleartext; la variante debug permite solicitudes HTTP sin TLS. La URL predeterminada es HTTP, de modo que está pensada para desarrollo y no implica que release pueda conectarse por HTTP. Para un teléfono físico, compila debug con la IPv4 LAN del computador mediante `-PbackendBaseUrl` y, opcionalmente, `-PapiBaseUrl`; para el emulador, el valor predeterminado usa `10.0.2.2`.

@@ -96,7 +96,7 @@ Crea un dispositivo virtual desde Android Studio Device Manager, arráncalo y ej
 - Prueba registro/login con una cuenta de desarrollo, no con credenciales personales.
 - Comprueba el menú con distintos roles y una ruta de módulo que el backend implemente.
 
-La autenticación puede fallar aunque el backend devuelva un token: `ApiClient` envía `Authorization: ******` literal. Documenta este comportamiento al investigar el entorno; esta guía no cambia código.
+El interceptor de `ApiClient` envía el token persistido mediante `Authorization: Bearer <token>`. Si la autenticación falla, verifica el contrato del backend, la expiración del token y la URL de API seleccionada para el dispositivo.
 
 ## 8. Qué no copiar al replicar
 
